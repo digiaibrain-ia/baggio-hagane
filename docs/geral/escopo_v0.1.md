@@ -107,3 +107,7 @@ Histórico em banco, relatórios, tendências, comandos de máquina, acesso remo
 - Com o PLC real ao vivo (origem PLC, leitura atual ok, não-demo), a engrenagem e o chip de origem pedem a senha padrão para abrir as opções; fechar as opções tranca de novo; 3 erros = espera de 5 s. Dados simulados, sem comunicação e Node-RED em demo abrem direto. Entrega já em Dados simulados + Moderno.
 - **Limite honesto:** é trava de operação, não segurança. O HTML guarda só o hash (cyrb53 com sal), que não impede quem tenha o arquivo; a proteção real continua no PLC (CLAUDE.md). Senha padrão definida pelo responsável (igual ao Demo do bt-gerador); trocar o valor exige gerar versão nova.
 - Teste: `tests/telas_v0.14.js` (origem "s7" simulada por interceptação da API): pede senha, errada, certa, re-tranca, Esc, chip, 3 erros. Provado em simulação; leitura real do PLC ainda depende da bancada.
+
+## v0.15 (04/12/2026) — sem bloqueio de 5 s na senha
+- Retirado o bloqueio de 5 s após 3 erros (não foi pedido na v0.14). Senha errada só mostra "Senha incorreta." e permite tentar de novo na hora. Resto da trava inalterado.
+- Teste: `tests/telas_v0.15.js` (vários erros seguidos sem bloqueio; senha certa abre na hora). Provado em simulação.

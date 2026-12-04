@@ -1,7 +1,14 @@
 {
- "atual": "0.14",
+ "atual": "0.15",
  "data": "04/12/2026",
  "versoes": [
+  {
+   "v": "0.15",
+   "data": "04/12/2026",
+   "itens": [
+    "Retirado o bloqueio de 5 segundos após erros de senha: senha errada só avisa e deixa tentar de novo."
+   ]
+  },
   {
    "v": "0.14",
    "data": "04/12/2026",
