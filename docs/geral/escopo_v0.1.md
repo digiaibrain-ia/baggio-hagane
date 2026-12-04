@@ -102,3 +102,8 @@ Histórico em banco, relatórios, tendências, comandos de máquina, acesso remo
 - Bomba 2 espelhada 180° (motor à direita, voluta à esquerda); sucção refeita (curta, entra pela esquerda); quadro tracejado das bombas reduzido (sem o laço inferior).
 - Cabeçalho (tema Moderno): "Baggio Sistema de Filtragem" com ícone animado (funil com gotas, anima junto com o botão Animação). No Original o título continua o da barra WinCC.
 - Teste: `tests/telas_v0.13.js` (regras de geometria, direção×animação e colisões passaram nos dois temas). Provado em simulação; a ordem real das tubulações da bomba 2 deve ser conferida contra a máquina.
+
+## v0.14 (04/12/2026) — senha na engrenagem com PLC ao vivo
+- Com o PLC real ao vivo (origem PLC, leitura atual ok, não-demo), a engrenagem e o chip de origem pedem a senha padrão para abrir as opções; fechar as opções tranca de novo; 3 erros = espera de 5 s. Dados simulados, sem comunicação e Node-RED em demo abrem direto. Entrega já em Dados simulados + Moderno.
+- **Limite honesto:** é trava de operação, não segurança. O HTML guarda só o hash (cyrb53 com sal), que não impede quem tenha o arquivo; a proteção real continua no PLC (CLAUDE.md). Senha padrão definida pelo responsável (igual ao Demo do bt-gerador); trocar o valor exige gerar versão nova.
+- Teste: `tests/telas_v0.14.js` (origem "s7" simulada por interceptação da API): pede senha, errada, certa, re-tranca, Esc, chip, 3 erros. Provado em simulação; leitura real do PLC ainda depende da bancada.

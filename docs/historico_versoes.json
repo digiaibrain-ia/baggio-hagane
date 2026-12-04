@@ -1,7 +1,15 @@
 {
- "atual": "0.13",
- "data": "25/11/2026",
+ "atual": "0.14",
+ "data": "04/12/2026",
  "versoes": [
+  {
+   "v": "0.14",
+   "data": "04/12/2026",
+   "itens": [
+    "Com o PLC real ao vivo, a engrenagem (e o chip de origem) só abrem as opções com a senha padrão. Com dados simulados ou sem comunicação, abre direto.",
+    "Entrega já em Dados simulados + visual Moderno."
+   ]
+  },
   {
    "v": "0.13",
    "data": "25/11/2026",
